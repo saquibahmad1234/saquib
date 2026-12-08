@@ -9,7 +9,7 @@ type: consultancy
 
 featured: true
 
-featured_image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1600&h=900&q=85"
+featured_image: assets/images/tax&fin/Credit Cards_ Boom or Debt Trap_.png
 
 excerpt: "Credit card spending in India has reached ₹2.45 lakh crore in a month. Explore why cards are becoming popular, how easy credit changes spending behaviour, and how minimum payments and high interest can turn convenience into a debt trap."
 ---
