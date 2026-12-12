@@ -67,6 +67,12 @@ title: Connect
     background: rgba(124, 92, 255, 0.13);
     color: #B7A2FF;
   }
+
+  .connect-submit:disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
+    transform: none;
+  }
 </style>
 
 <main class="relative min-h-screen overflow-hidden bg-black">
@@ -195,7 +201,12 @@ title: Connect
 
           <!-- FORM FIELDS -->
 
-          <form class="space-y-7">
+          <form
+            id="contact-form"
+            class="space-y-7"
+            action="https://formspree.io/f/xbgygvjb"
+            method="POST"
+          >
 
             <!-- NAME + EMAIL -->
 
@@ -215,6 +226,7 @@ title: Connect
                   autocomplete="name"
                   class="connect-input"
                   required
+                  maxlength="100"
                 />
 
               </div>
@@ -234,6 +246,7 @@ title: Connect
                   autocomplete="email"
                   class="connect-input"
                   required
+                  maxlength="254"
                 />
 
               </div>
@@ -253,6 +266,7 @@ title: Connect
                 id="contact-subject"
                 name="subject"
                 class="connect-input cursor-pointer"
+                required
               >
 
                 <option value="" selected disabled>
@@ -313,6 +327,28 @@ title: Connect
             </div>
 
 
+            <!-- SPAM PROTECTION: HONEYPOT -->
+
+            <input
+              type="text"
+              name="_gotcha"
+              tabindex="-1"
+              autocomplete="off"
+              aria-hidden="true"
+              class="hidden"
+            />
+
+
+            <!-- FORM STATUS MESSAGE -->
+
+            <p
+              id="form-status"
+              class="hidden rounded-xl px-4 py-3 text-sm leading-relaxed"
+              role="status"
+              aria-live="polite"
+            ></p>
+
+
             <!-- PRIVACY NOTE -->
 
             <p class="text-[12px] leading-[1.8] text-[#817497]">
@@ -324,8 +360,9 @@ title: Connect
             <!-- SUBMIT BUTTON -->
 
             <button
-              type="button"
-              class="group inline-flex w-full items-center
+              id="contact-submit"
+              type="submit"
+              class="connect-submit group inline-flex w-full items-center
               justify-center gap-3 rounded-xl
               bg-[#7C5CFF] px-7 py-[17px]
               text-[15px] font-medium text-white
@@ -336,9 +373,10 @@ title: Connect
               sm:w-auto sm:min-w-[200px]"
             >
 
-              Send Message
+              <span id="submit-button-text">Send Message</span>
 
               <span
+                id="submit-button-arrow"
                 class="transition-transform duration-300
                 group-hover:translate-x-1"
               >
@@ -623,3 +661,121 @@ title: Connect
   </div>
 
 </main>
+
+
+<!-- ================================= -->
+<!-- FORMSPREE AJAX SUBMISSION -->
+<!-- ================================= -->
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const form = document.getElementById("contact-form");
+    const submitButton = document.getElementById("contact-submit");
+    const buttonText = document.getElementById("submit-button-text");
+    const buttonArrow = document.getElementById("submit-button-arrow");
+    const statusMessage = document.getElementById("form-status");
+
+    if (!form || !submitButton || !buttonText || !statusMessage) {
+      return;
+    }
+
+    const originalButtonText = buttonText.textContent;
+    const originalArrow = buttonArrow ? buttonArrow.textContent : "";
+
+    function showStatus(message, type) {
+      statusMessage.textContent = message;
+
+      statusMessage.className =
+        "rounded-xl border px-4 py-3 text-sm leading-relaxed";
+
+      if (type === "success") {
+        statusMessage.classList.add(
+          "border-green-500/20",
+          "bg-green-500/10",
+          "text-green-300"
+        );
+      } else {
+        statusMessage.classList.add(
+          "border-red-500/20",
+          "bg-red-500/10",
+          "text-red-300"
+        );
+      }
+
+      statusMessage.scrollIntoView({
+        behavior: "smooth",
+        block: "nearest"
+      });
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      if (submitButton.disabled) return;
+
+      if (!form.reportValidity()) return;
+
+      submitButton.disabled = true;
+      buttonText.textContent = "Sending...";
+
+      if (buttonArrow) {
+        buttonArrow.textContent = "…";
+      }
+
+      statusMessage.className = "hidden";
+
+      try {
+        const response = await fetch(form.action, {
+          method: "POST",
+          body: new FormData(form),
+          headers: {
+            Accept: "application/json"
+          }
+        });
+
+        let result = {};
+
+        try {
+          result = await response.json();
+        } catch {
+          throw new Error(
+            "We couldn't process the response. Please try again."
+          );
+        }
+
+        if (!response.ok) {
+          const errorMessage = result.errors
+            ?.map((error) => error.message)
+            .join(" ");
+
+          throw new Error(
+            errorMessage ||
+            "Something went wrong while sending your message. Please try again."
+          );
+        }
+
+        form.reset();
+
+        showStatus(
+          "Your message has been sent successfully! Thank you for reaching out. I'll get back to you soon.",
+          "success"
+        );
+
+      } catch (error) {
+        showStatus(
+          error.message ||
+          "Unable to send your message. Please check your internet connection and try again.",
+          "error"
+        );
+
+      } finally {
+        submitButton.disabled = false;
+        buttonText.textContent = originalButtonText;
+
+        if (buttonArrow) {
+          buttonArrow.textContent = originalArrow;
+        }
+      }
+    });
+  });
+</script>
