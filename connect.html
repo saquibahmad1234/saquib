@@ -1,8 +1,481 @@
+
 ---
 layout: default
 title: Connect
 ---
 
-<section class="pt-40 px-8">
-  <h1 class="text-5xl font-bold mb-10">Connect</h1>
+<section
+  class="relative min-h-screen overflow-hidden bg-black pt-36 pb-24 lg:pt-44 lg:pb-32"
+>
+  <!-- BACKGROUND GLOW -->
+
+  <div
+    class="pointer-events-none absolute -top-20 left-1/2 h-[650px] w-[1100px] -translate-x-1/2 rounded-full bg-[#6B4DFF]/10 blur-[200px]"
+  ></div>
+
+  <div
+    class="pointer-events-none absolute right-[-300px] top-[850px] h-[600px] w-[600px] rounded-full bg-[#7C5CFF]/10 blur-[200px]"
+  ></div>
+
+  <div class="relative z-10 mx-auto max-w-[1450px] px-6 lg:px-12">
+
+    <!-- ====================================== -->
+    <!-- HERO -->
+    <!-- ====================================== -->
+
+    <div class="mx-auto max-w-[1000px] text-center">
+
+      <div
+        class="inline-flex items-center gap-2 rounded-full border border-[#7C5CFF]/30 bg-[#7C5CFF]/10 px-5 py-2 text-[13px] uppercase tracking-[2px] text-[#C8B8FF]"
+        data-aos="fade-up"
+      >
+        <span class="h-2 w-2 rounded-full bg-[#9B83FF]"></span>
+        Let's Connect
+      </div>
+
+      <h1
+        class="mt-8 text-[52px] leading-[1.05] text-white sm:text-[72px] lg:text-[100px]"
+        data-aos="fade-up"
+        data-aos-delay="100"
+      >
+        EVERY CONVERSATION
+        <span
+          class="block bg-gradient-to-r from-white via-[#C8B8FF] to-[#7C5CFF] bg-clip-text text-transparent"
+        >
+          STARTS SOMEWHERE.
+        </span>
+      </h1>
+
+      <p
+        class="mx-auto mt-8 max-w-[800px] text-[17px] leading-[1.9] text-[#B7A9CC] sm:text-[20px] lg:text-[22px]"
+        data-aos="fade-up"
+        data-aos-delay="200"
+      >
+        Whether you have a question about taxation and finance, want to discuss
+        a potential collaboration, have thoughts about something I've written,
+        or simply want to say hello, my inbox is open.
+      </p>
+
+    </div>
+
+
+    <!-- ====================================== -->
+    <!-- CONTACT CONTENT -->
+    <!-- ====================================== -->
+
+    <div
+      class="mt-20 grid items-start gap-12 lg:mt-28 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20"
+    >
+
+      <!-- LEFT CONTENT -->
+
+      <div class="lg:sticky lg:top-36" data-aos="fade-right">
+
+        <span
+          class="text-[13px] font-medium uppercase tracking-[3px] text-[#9B83FF]"
+        >
+          Get in touch
+        </span>
+
+        <h2
+          class="mt-5 text-[38px] leading-tight text-white sm:text-[48px]"
+        >
+          What's on
+          <span class="text-[#9B83FF]">your mind?</span>
+        </h2>
+
+        <p class="mt-6 max-w-[480px] text-[17px] leading-[1.9] text-[#B7A9CC]">
+          I'd love to hear what you're working on, what you're curious about,
+          or how we might be able to work together.
+        </p>
+
+
+        <!-- TOPICS -->
+
+        <div class="mt-12">
+
+          <p
+            class="mb-5 text-[13px] uppercase tracking-[2px] text-[#817497]"
+          >
+            You can reach out about
+          </p>
+
+          <div class="flex flex-wrap gap-3">
+
+            {% assign contact_topics = "Tax & Finance Consultancy,Business Enquiries,Writing & Content,Books & Reading,Collaborations,General Conversation" | split: "," %}
+
+            {% for topic in contact_topics %}
+
+              <span
+                class="rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-[14px] text-[#D5CBE5] transition duration-300 hover:border-[#7C5CFF]/50 hover:bg-[#7C5CFF]/10"
+              >
+                {{ topic }}
+              </span>
+
+            {% endfor %}
+
+          </div>
+
+        </div>
+
+
+        <!-- EMAIL ALTERNATIVE -->
+
+        <div class="mt-14 border-t border-white/10 pt-9">
+
+          <p class="text-[13px] uppercase tracking-[2px] text-[#817497]">
+            Prefer sending an email directly?
+          </p>
+
+          <a
+            href="mailto:saquib.ahmad1234@gmail.com?subject=Hello%20Saquib"
+            class="group mt-5 inline-flex items-center gap-3 text-[17px] text-white transition hover:text-[#BFAFFF] sm:text-[19px]"
+          >
+            saquib.ahmad1234@gmail.com
+
+            <span
+              class="text-[#9B83FF] transition-transform duration-300 group-hover:translate-x-1"
+            >
+              ↗
+            </span>
+          </a>
+
+          <p class="mt-3 text-[14px] text-[#817497]">
+            No forms, no hassle. Just write to me directly.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <!-- RIGHT: CONTACT FORM -->
+
+      <div
+        class="relative overflow-hidden rounded-[28px] border border-[#7C5CFF]/20 bg-[#0B0911]/90 p-6 shadow-[0_0_80px_rgba(124,92,255,0.07)] sm:p-9 lg:p-12"
+        data-aos="fade-left"
+      >
+
+        <!-- FORM CARD GLOW -->
+
+        <div
+          class="pointer-events-none absolute -right-32 -top-32 h-[350px] w-[350px] rounded-full bg-[#7C5CFF]/10 blur-[120px]"
+        ></div>
+
+        <div class="relative z-10">
+
+          <div class="mb-9">
+
+            <p
+              class="text-[13px] uppercase tracking-[2px] text-[#9B83FF]"
+            >
+              Send a message
+            </p>
+
+            <h3 class="mt-3 text-[28px] text-white sm:text-[34px]">
+              Let's talk.
+            </h3>
+
+            <p class="mt-3 text-[15px] leading-relaxed text-[#9B90AC]">
+              Fill in a few details and I'll get back to you.
+            </p>
+
+          </div>
+
+
+          <!-- FORM -->
+
+          <form
+            action="https://formspree.io/f/YOUR_FORMSPREE_FORM_ID"
+            method="POST"
+            x-data="{
+              submitting: false,
+              statusMessage: '',
+              statusType: '',
+
+              async submitForm(event) {
+                const form = event.target;
+
+                this.statusMessage = '';
+                this.statusType = '';
+
+                if (form.action.includes('YOUR_FORMSPREE_FORM_ID')) {
+                  this.statusType = 'error';
+                  this.statusMessage = 'The contact form is not configured yet. Please use the direct email option.';
+                  return;
+                }
+
+                this.submitting = true;
+
+                try {
+                  const response = await fetch(form.action, {
+                    method: 'POST',
+                    body: new FormData(form),
+                    headers: {
+                      Accept: 'application/json'
+                    }
+                  });
+
+                  const result = await response.json();
+
+                  if (response.ok) {
+                    this.statusType = 'success';
+                    this.statusMessage = 'Your message is on its way! Thank you for reaching out. I will get back to you as soon as I can.';
+                    form.reset();
+                  } else {
+                    this.statusType = 'error';
+
+                    this.statusMessage = result.errors
+                      ? result.errors.map(error => error.message).join(' ')
+                      : 'Something went wrong. Please try again or send me an email directly.';
+                  }
+
+                } catch (error) {
+                  this.statusType = 'error';
+                  this.statusMessage = 'Unable to send your message right now. Please check your connection or email me directly.';
+
+                } finally {
+                  this.submitting = false;
+                }
+              }
+            }"
+            @submit.prevent="submitForm($event)"
+            class="space-y-6"
+          >
+
+            <!-- SUBJECT -->
+
+            <input
+              type="hidden"
+              name="_subject"
+              value="New enquiry from your website"
+            />
+
+
+            <!-- HONEYPOT SPAM PROTECTION -->
+
+            <div class="absolute left-[-9999px]" aria-hidden="true">
+              <label for="website">Leave this field empty</label>
+              <input
+                id="website"
+                type="text"
+                name="_gotcha"
+                tabindex="-1"
+                autocomplete="off"
+              />
+            </div>
+
+
+            <!-- NAME -->
+
+            <div>
+
+              <label
+                for="contact-name"
+                class="mb-2 block text-[14px] font-medium text-[#E5DDF1]"
+              >
+                Your Name <span class="text-[#9B83FF]">*</span>
+              </label>
+
+              <input
+                id="contact-name"
+                type="text"
+                name="name"
+                placeholder="Enter your name"
+                autocomplete="name"
+                required
+                maxlength="100"
+                class="w-full rounded-xl border border-white/10 bg-white/[0.035] px-5 py-4 text-[15px] text-white outline-none transition placeholder:text-[#71677F] hover:border-white/20 focus:border-[#7C5CFF] focus:ring-2 focus:ring-[#7C5CFF]/20"
+              />
+
+            </div>
+
+
+            <!-- EMAIL -->
+
+            <div>
+
+              <label
+                for="contact-email"
+                class="mb-2 block text-[14px] font-medium text-[#E5DDF1]"
+              >
+                Email Address <span class="text-[#9B83FF]">*</span>
+              </label>
+
+              <input
+                id="contact-email"
+                type="email"
+                name="email"
+                placeholder="you@example.com"
+                autocomplete="email"
+                required
+                maxlength="254"
+                class="w-full rounded-xl border border-white/10 bg-white/[0.035] px-5 py-4 text-[15px] text-white outline-none transition placeholder:text-[#71677F] hover:border-white/20 focus:border-[#7C5CFF] focus:ring-2 focus:ring-[#7C5CFF]/20"
+              />
+
+            </div>
+
+
+            <!-- ENQUIRY TYPE -->
+
+            <div>
+
+              <label
+                for="contact-topic"
+                class="mb-2 block text-[14px] font-medium text-[#E5DDF1]"
+              >
+                What is this regarding?
+                <span class="text-[#9B83FF]">*</span>
+              </label>
+
+              <select
+                id="contact-topic"
+                name="topic"
+                required
+                class="w-full appearance-none rounded-xl border border-white/10 bg-[#15111D] px-5 py-4 text-[15px] text-white outline-none transition hover:border-white/20 focus:border-[#7C5CFF] focus:ring-2 focus:ring-[#7C5CFF]/20"
+              >
+                <option value="" disabled selected>
+                  Select a topic
+                </option>
+
+                <option value="Tax & Finance Consultancy">
+                  Tax & Finance Consultancy
+                </option>
+
+                <option value="Business Enquiries">
+                  Business Enquiries
+                </option>
+
+                <option value="Writing & Content">
+                  Writing & Content
+                </option>
+
+                <option value="Books & Reading">
+                  Books & Reading
+                </option>
+
+                <option value="Collaborations">
+                  Collaborations
+                </option>
+
+                <option value="General Conversation">
+                  General Conversation
+                </option>
+
+                <option value="Something Else">
+                  Something Else
+                </option>
+
+              </select>
+
+            </div>
+
+
+            <!-- MESSAGE -->
+
+            <div>
+
+              <label
+                for="contact-message"
+                class="mb-2 block text-[14px] font-medium text-[#E5DDF1]"
+              >
+                Your Message <span class="text-[#9B83FF]">*</span>
+              </label>
+
+              <textarea
+                id="contact-message"
+                name="message"
+                rows="5"
+                placeholder="Tell me a little about what you'd like to discuss..."
+                required
+                maxlength="5000"
+                class="w-full resize-y rounded-xl border border-white/10 bg-white/[0.035] px-5 py-4 text-[15px] leading-relaxed text-white outline-none transition placeholder:text-[#71677F] hover:border-white/20 focus:border-[#7C5CFF] focus:ring-2 focus:ring-[#7C5CFF]/20"
+              ></textarea>
+
+            </div>
+
+
+            <!-- PRIVACY NOTE -->
+
+            <p class="text-[12px] leading-[1.8] text-[#817497]">
+              Please avoid sharing sensitive financial information, passwords
+              or personal identification documents through this form.
+            </p>
+
+
+            <!-- SUBMIT BUTTON -->
+
+            <button
+              type="submit"
+              :disabled="submitting"
+              class="group flex w-full items-center justify-center gap-3 rounded-xl bg-[#7C5CFF] px-7 py-5 text-[16px] font-medium text-white shadow-[0_0_30px_rgba(124,92,255,0.2)] transition duration-300 hover:bg-[#8D73FF] hover:shadow-[0_0_45px_rgba(124,92,255,0.4)] disabled:cursor-not-allowed disabled:opacity-60"
+            >
+
+              <span
+                x-text="submitting ? 'Sending...' : 'Send Message'"
+              ></span>
+
+              <span x-show="!submitting" class="transition-transform duration-300 group-hover:translate-x-1">
+                →
+              </span>
+
+              <span x-show="submitting" aria-hidden="true">
+                ...
+              </span>
+
+            </button>
+
+
+            <!-- SUCCESS / ERROR MESSAGE -->
+
+            <div
+              x-cloak
+              x-show="statusMessage"
+              x-transition
+              role="status"
+              aria-live="polite"
+              :class="statusType === 'success'
+                ? 'border-green-500/30 bg-green-500/10 text-green-300'
+                : 'border-red-500/30 bg-red-500/10 text-red-300'"
+              class="rounded-xl border px-5 py-4 text-[14px] leading-relaxed"
+              x-text="statusMessage"
+            ></div>
+
+          </form>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- ====================================== -->
+    <!-- CLOSING MESSAGE -->
+    <!-- ====================================== -->
+
+    <div
+      class="mx-auto mt-28 max-w-[800px] border-t border-white/10 pt-12 text-center lg:mt-36"
+      data-aos="fade-up"
+    >
+
+      <p class="text-[13px] uppercase tracking-[3px] text-[#817497]">
+        Until then
+      </p>
+
+      <h2
+        class="mt-5 text-[32px] leading-tight text-white sm:text-[44px]"
+      >
+        Looking forward to
+        <span class="text-[#9B83FF]">hearing from you.</span>
+      </h2>
+
+      <p class="mt-5 text-[15px] text-[#817497]">
+        Thank you for taking the time to reach out.
+      </p>
+
+    </div>
+
+  </div>
+
 </section>
