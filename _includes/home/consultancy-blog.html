@@ -6,7 +6,7 @@
       <div
         class="inline-flex items-center rounded-full bg-[#7C5CFF]/15 border border-[#7C5CFF]/30 px-5 py-2 text-[14px] tracking-[2px] uppercase text-[#C8B8FF]"
       >
-        All Blogs
+        All Consultancy Blogs
       </div>
 
       <h2 class="mt-6 text-[42px] md:text-[60px] leading-[1.05] text-white">
@@ -54,29 +54,54 @@
         data-aos="fade-up"
         data-aos-delay="{{ forloop.index0 | modulo:3 | times:100 }}"
       >
+        
         <!-- IMAGE -->
-
+        
         <div class="relative h-[380px] overflow-hidden">
+        
           <img
             src="{{ post.featured_image }}"
             alt="{{ post.title }}"
             class="w-full h-full object-cover transition duration-700 group-hover:scale-110"
           />
-
+        
+          <!-- EXISTING IMAGE GRADIENT -->
+        
           <div
             class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"
           ></div>
-
-          <div class="absolute bottom-0 left-0 p-6">
+        
+          <!-- BOTTOM FROSTED BLUR -->
+        
+          <div
+            class="pointer-events-none absolute inset-x-0 bottom-0 h-[70%]
+            backdrop-blur-[8px]
+            [mask-image:linear-gradient(to_bottom,transparent_0%,black_45%,black_100%)]"
+          ></div>
+        
+          <!-- BOTTOM DARK FADE -->
+        
+          <div
+            class="pointer-events-none absolute inset-x-0 bottom-0 h-[65%]
+            bg-gradient-to-t from-black/95 via-black/60 to-transparent"
+          ></div>
+        
+          <!-- TITLE AND DATE -->
+        
+          <div class="absolute bottom-0 left-0 z-10 p-6">
+        
             <div class="text-[#C8B8FF] text-[14px]">
               {{ post.date | date: "%d %b %Y" }}
             </div>
-
+        
             <h3 class="mt-2 text-[28px] leading-tight text-white max-w-[260px]">
               {{ post.title }}
             </h3>
+        
           </div>
+        
         </div>
+
       </a>
 
       {% endfor %}
