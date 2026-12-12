@@ -1,5 +1,5 @@
 ---
-layout: blog-post
+layout: tax-finance
 
 title: "The Vicious Circle of Credit"
 
