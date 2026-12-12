@@ -47,7 +47,7 @@ layout: default
         <div
           class="inline-flex items-center rounded-full bg-[#7C5CFF]/15 border border-[#7C5CFF]/30 px-5 py-2 text-[14px] tracking-[2px] uppercase text-[#C8B8FF]"
         >
-          Blog
+          Consultancy Blog
         </div>
 
         <h1
@@ -102,13 +102,13 @@ layout: default
         </h2>
 
         <p class="mt-4 text-[#B7A9CC]">
-          More thoughts, stories and observations.
+          More perspective, mindset and growth strategy.
         </p>
       </div>
 
       <div class="grid md:grid-cols-3 gap-8 mt-16">
         {% assign shown = 0 %} {% assign sorted_posts = site.posts | sort:"date"
-        | reverse %} {% for post in sorted_posts %} {% if post.type == "blog"
+        | reverse %} {% for post in sorted_posts %} {% if post.type == "consultancy"
         and post.url != page.url and shown < 3 %}
 
         <a
@@ -144,7 +144,7 @@ layout: default
           href="{{ '/blogs' | relative_url }}"
           class="inline-flex items-center rounded-full border border-[#7C5CFF]/30 bg-[#7C5CFF]/10 px-8 py-4 text-[18px] text-white transition duration-300 hover:bg-[#7C5CFF]/20 hover:scale-105"
         >
-          View More Blogs →
+          View More Consultancy Blogs →
         </a>
       </div>
     </div>
@@ -206,12 +206,12 @@ layout: default
     </h2>
 
     <p class="mt-3 text-center text-[#B7A9CC]">
-      More thoughts, stories and observations.
+      More perspective, mindset and growth strategy.
     </p>
   </div>
   <div class="px-6 mt-10 space-y-6">
     {% assign shown = 0 %} {% assign sorted_posts = site.posts | sort:"date" |
-    reverse %} {% for post in sorted_posts %} {% if post.type == "blog" and
+    reverse %} {% for post in sorted_posts %} {% if post.type == "consultancy" and
     post.url != page.url and shown < 3 %}
 
     <a
@@ -244,7 +244,7 @@ layout: default
       href="{{ '/blogs' | relative_url }}"
       class="inline-flex items-center rounded-full border border-[#7C5CFF]/30 bg-[#7C5CFF]/10 px-7 py-3 text-white"
     >
-      View More Blogs →
+      View More Consultancy Blogs →
     </a>
   </div>
 </div>
