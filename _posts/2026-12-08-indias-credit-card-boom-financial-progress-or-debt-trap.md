@@ -1,5 +1,5 @@
 ---
-layout: blog-post
+layout: tax-finance
 
 title: "India's Credit Card Boom: Financial Progress or a Debt Trap for Young Indians?"
 
